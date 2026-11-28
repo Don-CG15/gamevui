@@ -40,6 +40,10 @@
     if (card) open(card.dataset.game);
   });
   document.getElementById("home").addEventListener("click", showMenu);
+  // Esc leaves the current game and goes back to the menu.
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !stage.hidden) showMenu();
+  });
   showMenu();
 })();
 
